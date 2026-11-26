@@ -6,6 +6,7 @@ USER root
 WORKDIR /data
 
 # Install GATK, samtools and AWS CLI in one go
+#clean --all --yes is used to remove unnecessary package installation files and caches after installing the software, helping reduce the Docker image size.
 RUN micromamba install -y -n base -c conda-forge -c bioconda \
     python=3.11 \
     gatk4=4.6.2 \
